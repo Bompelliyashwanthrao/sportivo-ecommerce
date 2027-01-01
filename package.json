@@ -1,0 +1,69 @@
+{
+  "name": "sportivo-desktop",
+  "version": "1.0.0",
+  "description": "SPORTIVO — Standalone Windows Desktop Application for the SPORTIVO Sports E-Commerce Platform",
+  "author": "SPORTIVO",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "build:prod": "cross-env VITE_API_URL=https://sportivo-api-1mr8.onrender.com/api npm --prefix frontend run build",
+    "backend:dev": "npm --prefix backend run dev",
+    "electron:dev": "concurrently -k \"npm --prefix frontend run dev\" \"wait-on tcp:5173 && cross-env ELECTRON_DEV=true ELECTRON_START_URL=http://localhost:5173 electron .\"",
+    "electron:start": "electron .",
+    "electron:build": "npm run build:prod && electron-builder --win --dir",
+    "dist": "npm run build:prod && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.sportivo.desktop",
+    "productName": "SPORTIVO",
+    "copyright": "Copyright © 2027 SPORTIVO",
+    "directories": {
+      "output": "dist-electron",
+      "buildResources": "electron/assets"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "package.json",
+      "!electron/assets/*.py"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/assets/icon.ico",
+      "artifactName": "SPORTIVO-Setup.${ext}",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SPORTIVO",
+      "runAfterFinish": true,
+      "installerIcon": "electron/assets/icon.ico",
+      "uninstallerIcon": "electron/assets/icon.ico",
+      "installerHeaderIcon": "electron/assets/icon.ico",
+      "uninstallDisplayName": "SPORTIVO",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

@@ -12,6 +12,7 @@ backend/.env
 # Build outputs
 frontend/dist/
 dist/
+dist-electron/
 build/
 
 # Uploaded media (optional local uploads)
